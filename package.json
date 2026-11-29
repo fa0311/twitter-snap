@@ -63,7 +63,7 @@
     "@clack/prompts": "^1.9.0",
     "@oclif/core": "^5.1.12",
     "@oclif/plugin-help": "^7.0.10",
-    "@oclif/plugin-plugins": "^7.0.17",
+    "@oclif/plugin-plugins": "^7.0.18",
     "@oclif/plugin-warn-if-update-available": "^4.0.5",
     "@resvg/resvg-js": "^2.6.2",
     "@twemoji/parser": "^17.0.2",
