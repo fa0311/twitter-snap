@@ -79,8 +79,8 @@
     "puppeteer": "^25.18.1",
     "react": "^19.3.1",
     "satori": "^0.63.2",
-    "twitter-openapi-typescript": "^0.1.10",
-    "twitter-openapi-typescript-generated": "^0.1.10"
+    "twitter-openapi-typescript": "^0.1.11",
+    "twitter-openapi-typescript-generated": "^0.1.11"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
