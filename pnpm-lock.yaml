@@ -224,11 +224,11 @@ importers:
         specifier: ^0.66.1
         version: 0.66.1
       twitter-openapi-typescript:
+        specifier: ^0.1.13
+        version: 0.1.13
+      twitter-openapi-typescript-generated:
         specifier: ^0.1.12
         version: 0.1.12
-      twitter-openapi-typescript-generated:
-        specifier: ^0.1.11
-        version: 0.1.11
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.6.11
@@ -2258,11 +2258,11 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  twitter-openapi-typescript-generated@0.1.11:
-    resolution: {integrity: sha512-9d74AMA4qCsa4XIvlFYtkVGemI1qNkio1PjDScilOS0qjSm88wHtXSOKQgNznvazXrO30LKa5CPEW/tOa+l/Xw==}
+  twitter-openapi-typescript-generated@0.1.12:
+    resolution: {integrity: sha512-+86CWuJ1yCFZfJBvlFgeyNfnMQzRrSGrZ1fiDrVIo9KWPQZeY3tMxcNCJUOW9LFBSsX9RkbqaKGGfKQhs4PO3w==}
 
-  twitter-openapi-typescript@0.1.12:
-    resolution: {integrity: sha512-Rvziw8DPRRmYqsWOYGKF8x4ASH6OeiP3vjsWkAy8PYw/OZL8CSVezIjt9St/FuSvyT+UB/nOq09orUnN/WPrZw==}
+  twitter-openapi-typescript@0.1.13:
+    resolution: {integrity: sha512-3YaJWPJLgoZG22+bYHwoVPNDdbvqXv0cLf4+8W/9Ij07VQvBrpHqu3VuGFQ4FzWgBLHZdvBfIbP5ZrsOrf8GkQ==}
 
   type-fest@0.21.3:
     resolution: {integrity: sha512-t0rzBq87m3fVcduHDUFhKmyyX+9eo6WQjZvf51Ea/M0Q7+T374Jp1aUiyUl0GKxp8M/OETVHSDvmkyPgvX+X2w==}
@@ -4290,11 +4290,11 @@ snapshots:
     optionalDependencies:
       fsevents: 2.3.3
 
-  twitter-openapi-typescript-generated@0.1.11: {}
+  twitter-openapi-typescript-generated@0.1.12: {}
 
-  twitter-openapi-typescript@0.1.12:
+  twitter-openapi-typescript@0.1.13:
     dependencies:
-      twitter-openapi-typescript-generated: 0.1.11
+      twitter-openapi-typescript-generated: 0.1.12
       x-client-transaction-id-generater: 0.0.7
 
   type-fest@0.21.3: {}
