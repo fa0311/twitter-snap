@@ -148,6 +148,7 @@ app.call('/artworks/(?<id>[0-9]+)', async (_utils, cookie, {id}) => {
   const request = await getRequest(fetch)
 
   const metaJson = await request<PixivBody>(`https://www.pixiv.net/ajax/illust/${id}`)
+  if (metaJson.error) throw new Error(metaJson.message || 'Artwork not available')
   const illustData = await request<IllustBody[]>(`https://www.pixiv.net/ajax/illust/${id}/pages`)
   const userProfileData = await request<UserProfile>(`https://www.pixiv.net/ajax/user/${metaJson.body.userId}`)
 

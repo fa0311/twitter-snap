@@ -115,7 +115,8 @@ export const getSnapAppRenderWithCache = ({logger}: {logger?: Logger}) => {
   return async <T>(args: GetSnapAppRenderWithCacheParam<T>) => {
     const app = getApp({url: args.url, allowAppName: args.allowAppName})
 
-    const [session, fonts] = await cache(app.name, async () => {
+    // translate is a header of the session, so every language needs its own
+    const [session, fonts] = await cache(`${app.name}:${args.translate ?? ''}`, async () => {
       const fonts = await loadFonts(args.cachePath)
       const session = await app.login(
         new SnapAppBrowserUtils({

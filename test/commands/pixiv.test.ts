@@ -19,7 +19,7 @@ describe('Pixiv test', () => {
     expect(stdout).toContain('Loading font')
     expect(stdout).toContain('Logging in')
 
-    expect(stderr).toContain('TypeError: Failed to parse URL from undefined')
+    expect(stderr).toContain('Error: 不正なリクエストです。')
   })
 
   it('single_illust_to_image', async () => {

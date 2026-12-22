@@ -20,7 +20,7 @@ describe('Twitter test', () => {
     expect(stdout).toContain('Logging in')
     expect(stdout).toContain('Initializing render')
 
-    expect(stderr).toContain('Error: No data')
+    expect(stderr).toContain('Error: Post not found')
   })
 
   it('single_text_tweet_to_image', async () => {
