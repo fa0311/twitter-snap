@@ -1,4 +1,16 @@
-import {type TweetApiUtilsData, TwitterOpenApi, type TwitterOpenApiClient} from 'twitter-openapi-typescript'
+import {
+  buildTweetApiUtils,
+  errorCheck,
+  type TweetApiUtilsData,
+  TwitterOpenApi,
+  type TwitterOpenApiClient,
+} from 'twitter-openapi-typescript'
+import {
+  type ItemResult,
+  type TweetTombstone,
+  type TweetUnavailable,
+  TypeName,
+} from 'twitter-openapi-typescript-generated'
 import {mediaCallback, Session, SnapApp, type SnapAppUtils, SnapRender} from './../../app.js'
 import {URLPath} from '../../utils/path.js'
 import type {SnapRenderColorUtils, SnapRenderUtils} from '../../utils/render.js'
@@ -192,9 +204,41 @@ const timeline = (utils: SnapAppUtils, request: Parameters<typeof tweetCursor>[1
   return render.run(tweetCursor({limit: utils.limit}, request))
 }
 
+// Why X does not show a post: a reason (Protected, Suspended), or its own text, as for age-restricted posts to a guest
+const unavailableReason = (result: ItemResult['result']) => {
+  switch (result?.typename) {
+    case TypeName.TweetUnavailable:
+      return (result as TweetUnavailable).reason
+    case TypeName.TweetTombstone:
+      return (result as TweetTombstone).tombstone?.text?.text
+  }
+}
+
+// X answers a post that does not exist with nothing
+const getTweet = async (api: TwitterOpenApiClient, id: string) => {
+  const client = api.getDefaultApi()
+  const response = await client.request({
+    key: 'TweetResultByRestId',
+    apiFn: client.api.getTweetResultByRestIdRaw,
+    convertFn: (e) => ({result: errorCheck(e.data.tweetResult, e.errors), errors: e.errors}),
+    param: {tweetId: id},
+  })
+  const {result, errors} = response.data
+  const reason = unavailableReason(result.result)
+  const message = errors?.map((e) => e.message).join(', ') ?? (result.result ? 'Post unavailable' : 'Post not found')
+  return {
+    data: buildTweetApiUtils({result}),
+    error: new Error(reason ? `Post unavailable: ${reason}` : message),
+  }
+}
+
 app.call(`/(?<user>[a-zA-Z0-9_]+)/status/(?<id>[0-9]+)`, async (utils, api, {id}) => {
   const guest = api.config.apiKey?.('x-csrf-token') === undefined
-  const byId = async (tweetId: string) => (await api.getDefaultApi().getTweetResultByRestId({tweetId})).data
+  const focalTweet = async () => {
+    const {data, error} = await getTweet(api, id)
+    if (!data) throw error
+    return data
+  }
 
   if (utils.thread) {
     const fn = (async function* () {
@@ -202,25 +246,31 @@ app.call(`/(?<user>[a-zA-Z0-9_]+)/status/(?<id>[0-9]+)`, async (utils, api, {id}
       const pool = guest
         ? []
         : (await api.getTweetApi().getTweetDetail({focalTweetId: id})).data.data.flatMap((e) => [e, ...e.replies])
-      const focal = pool.find((e) => e.tweet.restId === id) ?? (await byId(id))
-      if (!focal) throw new Error('No data')
-      yield tweetThread(focal, pool, byId)
+      const focal = pool.find((e) => e.tweet.restId === id) ?? (await focalTweet())
+      yield tweetThread(focal, pool, async (tweetId) => (await getTweet(api, tweetId)).data)
     })()
     return thread.run(fn)
   }
 
   if (guest) {
     const fn = (async function* () {
-      const data = await byId(id)
-      if (!data) throw new Error('No data')
-      yield data
+      yield focalTweet()
     })()
     return render.run(fn)
   }
 
-  const fn = tweetCursor({limit: utils.limit, id}, async (cursor) => {
-    return api.getTweetApi().getTweetDetail({focalTweetId: id, cursor})
-  })
+  const fn = (async function* () {
+    let found = false
+    const cursor = tweetCursor({limit: utils.limit, id}, async (cursor) => {
+      return api.getTweetApi().getTweetDetail({focalTweetId: id, cursor})
+    })
+    for await (const data of cursor) {
+      found = true
+      yield data
+    }
+
+    if (!found) yield focalTweet()
+  })()
   return render.run(fn)
 })
 
