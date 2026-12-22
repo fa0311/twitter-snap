@@ -7,3 +7,4 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - twitter-openapi-typescript
   - twitter-openapi-typescript-generated
+  - x-client-transaction-id-generater
