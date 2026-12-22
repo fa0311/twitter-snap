@@ -79,7 +79,7 @@
     "puppeteer": "^25.19.0",
     "react": "^19.3.1",
     "satori": "^0.66.1",
-    "twitter-openapi-typescript": "^0.1.13",
+    "twitter-openapi-typescript": "^0.1.14",
     "twitter-openapi-typescript-generated": "^0.1.12"
   },
   "devDependencies": {
