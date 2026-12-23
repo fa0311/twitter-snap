@@ -42,10 +42,14 @@ const textWrap = (text: string, style: CSSProperties) => {
   ))
 }
 
-const htmlParse = (text: string): ReactElement[] => {
+// The dark ones are the colors of pixiv's own dark theme
+const getColors = (dark: boolean) =>
+  dark ? {title: '#f5f5f5', text: '#d6d6d6', link: '#669fc2'} : {title: '#000000', text: '#474747', link: '#3d7699'}
+
+const htmlParse = (text: string, colors: ReturnType<typeof getColors>): ReactElement[] => {
   const replace = [
     match('<a href="(?<url>.*?)" target="_blank">(?<text>.*?)</a>', ({text}) => {
-      return textWrap(text, {color: '#3d7699'})
+      return textWrap(text, {color: colors.link})
     }),
     match('<strong>(?<text>.*?)</strong>', ({text}) => {
       return textWrap(text, {fontWeight: 'bold'})
@@ -58,7 +62,7 @@ const htmlParse = (text: string): ReactElement[] => {
     } else {
       const data = replace.reduce((acc, e) => acc.flatMap((item) => item.split(e.text)), [item])
       const child = data.map((item) => {
-        return replace.find((e) => e.reg.test(item))?.render(item) ?? textWrap(item, {color: '#474747'})
+        return replace.find((e) => e.reg.test(item))?.render(item) ?? textWrap(item, {color: colors.text})
       })
 
       return (
@@ -75,6 +79,7 @@ const htmlParse = (text: string): ReactElement[] => {
 export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) => {
   const margin: number = 30
   const padding: number = 12
+  const colors = getColors(utils.element.getDark())
   const rawAssetsUrl = 'https://raw.githubusercontent.com/fa0311/twitter-snap-core/main/assets'
 
   const imageList = await Promise.all(
@@ -130,7 +135,7 @@ export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) 
         })}
         <p
           style={{
-            color: '#000000',
+            color: colors.title,
             fontSize: utils.element.applyScale(16),
             fontWeight: 'bold',
             margin: utils.element.applyScales([4, 0]),
@@ -141,12 +146,12 @@ export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) 
         <div
           style={{
             display: 'flex',
-            color: '#474747',
+            color: colors.text,
             fontSize: utils.element.applyScale(12),
             flexDirection: 'column',
           }}
         >
-          {...htmlParse(htmlReplace(data.meta.illust.description))}
+          {...htmlParse(htmlReplace(data.meta.illust.description), colors)}
         </div>
         <div
           style={{
@@ -173,7 +178,7 @@ export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) 
           {data.meta.illust.isOriginal && (
             <p
               style={{
-                color: '#3d7699',
+                color: colors.link,
                 fontWeight: 'bold',
                 fontSize: utils.element.applyScale(12),
                 margin: 0,
@@ -190,7 +195,7 @@ export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) 
                 <p
                   key={index}
                   style={{
-                    color: '#3d7699',
+                    color: colors.link,
                     fontWeight: item.tag === 'R-18' ? 'bold' : 'normal',
                     fontSize: utils.element.applyScale(12),
                     margin: 0,
@@ -304,7 +309,7 @@ export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) 
           >
             <p
               style={{
-                color: '#474747',
+                color: colors.text,
                 fontWeight: 'bold',
                 margin: utils.element.applyScale(4),
                 fontSize: utils.element.applyScale(12),
