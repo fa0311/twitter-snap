@@ -1,4 +1,4 @@
-import LineBreaker from 'linebreak'
+import {LineBreaker} from 'linebreak'
 
 // Groups graphemes into the units a line may break between (UAX #14, as browsers do).
 // A newline is kept as a unit of its own so the renderers can turn it into a forced break.
