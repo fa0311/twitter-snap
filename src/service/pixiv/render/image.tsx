@@ -1,79 +1,59 @@
 import split from 'graphemesplit'
-import type {CSSProperties, ReactElement} from 'react'
+import {HTMLElement, type Node, parse} from 'node-html-parser'
+import type {CSSProperties} from 'react'
 
-import type {ExtractGroups} from '../../../app.js'
 import type {SnapRenderColorUtils} from '../../../utils/render.js'
 import {splitLineBreak} from '../../../utils/text.js'
 import type {PixivData} from '../type.js'
-
-const htmlReplace = (text: string): string => {
-  return text.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;#44;', ',')
-}
-
-type Matcher = {
-  text: string
-  reg: RegExp
-  render: (item: string) => ReactElement[] | undefined
-}
-
-const match = <T extends string>(text: T, callback: (groups: ExtractGroups<T>) => ReactElement[]): Matcher => {
-  const reg = new RegExp(text)
-  return {
-    text,
-    reg,
-    render: (item) => {
-      const groups = reg.exec(item)?.groups
-      // Named capture groups are only known statically through the pattern literal.
-      return groups && callback(groups as ExtractGroups<T>)
-    },
-  }
-}
-
-const textWrap = (text: string, style: CSSProperties) => {
-  const trueSplit = split(text).map((char, index) => ({char, index}))
-  return splitLineBreak(trueSplit).map((unit, index) => (
-    <span key={index} style={{display: 'flex'}}>
-      {unit.map((item) => (
-        <span key={item.index} style={style}>
-          {item.char}
-        </span>
-      ))}
-    </span>
-  ))
-}
 
 // The dark ones are the colors of pixiv's own dark theme
 const getColors = (dark: boolean) =>
   dark ? {title: '#f5f5f5', text: '#d6d6d6', link: '#669fc2'} : {title: '#000000', text: '#474747', link: '#3d7699'}
 
-const htmlParse = (text: string, colors: ReturnType<typeof getColors>): ReactElement[] => {
-  const replace = [
-    match('<a href="(?<url>.*?)" target="_blank">(?<text>.*?)</a>', ({text}) => {
-      return textWrap(text, {color: colors.link})
-    }),
-    match('<strong>(?<text>.*?)</strong>', ({text}) => {
-      return textWrap(text, {fontWeight: 'bold'})
-    }),
-  ]
+const renderCaption = (html: string, {element}: SnapRenderColorUtils, colors: ReturnType<typeof getColors>) => {
+  const lines: {char: string; style: CSSProperties}[][] = [[]]
 
-  const parsedText = text.split('<br />').map((item, index) => {
-    if (item === '') {
-      return <div key={index} style={{height: '1em'}}></div>
+  const walk = (node: Node, style: CSSProperties) => {
+    if (!(node instanceof HTMLElement)) {
+      lines.at(-1)!.push(...split(node.text).map((char) => ({char, style})))
+    } else if (node.tagName === 'BR') {
+      lines.push([])
     } else {
-      const data = replace.reduce((acc, e) => acc.flatMap((item) => item.split(e.text)), [item])
-      const child = data.map((item) => {
-        return replace.find((e) => e.reg.test(item))?.render(item) ?? textWrap(item, {color: colors.text})
-      })
-
-      return (
-        <div key={index} style={{display: 'flex', flexDirection: 'row', margin: 0, flexWrap: 'wrap'}}>
-          {child}
-        </div>
-      )
+      const childStyle = {
+        ...style,
+        ...(node.tagName === 'A' && {color: colors.link}),
+        ...(node.tagName === 'STRONG' && {fontWeight: 'bold'}),
+      }
+      for (const child of node.childNodes) walk(child, childStyle)
     }
-  })
+  }
 
-  return parsedText
+  walk(parse(html), {})
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        color: colors.text,
+        fontSize: element.applyScale(12),
+      }}
+    >
+      {lines.map((line, index) => (
+        <div key={index} style={{display: 'flex', flexWrap: 'wrap', minHeight: element.applyScale(18)}}>
+          {splitLineBreak(line).map((unit, index) => (
+            <span key={index} style={{display: 'flex', flexWrap: 'wrap', maxWidth: '100%'}}>
+              {unit.map(({char, style}, index) => (
+                <span key={index} style={{whiteSpace: 'pre', ...style}}>
+                  {char}
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
 }
 
 export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) => {
@@ -143,16 +123,7 @@ export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) 
         >
           {data.meta.illust.illustTitle}
         </p>
-        <div
-          style={{
-            display: 'flex',
-            color: colors.text,
-            fontSize: utils.element.applyScale(12),
-            flexDirection: 'column',
-          }}
-        >
-          {...htmlParse(htmlReplace(data.meta.illust.description), colors)}
-        </div>
+        {renderCaption(data.meta.illust.description, utils, colors)}
         <div
           style={{
             display: 'flex',
@@ -231,7 +202,7 @@ export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) 
             {data.meta.illust.likeCount.toString().replaceAll(/\B(?=(\d{3})+(?!\d))/g, ',')}
           </p>
           <img
-            src={`${rawAssetsUrl}/pixiv/bookmarks.png`}
+            src={`${rawAssetsUrl}/pixiv/views.png`}
             style={{
               width: utils.element.applyScale(12),
               margin: 0,
@@ -248,7 +219,7 @@ export const pixivRender = async (data: PixivData, utils: SnapRenderColorUtils) 
           </p>
 
           <img
-            src={`${rawAssetsUrl}/pixiv/views.png`}
+            src={`${rawAssetsUrl}/pixiv/bookmarks.png`}
             style={{
               width: utils.element.applyScale(12),
               margin: 0,

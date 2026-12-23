@@ -208,6 +208,9 @@ importers:
       log-symbols:
         specifier: ^7.0.1
         version: 7.0.1
+      node-html-parser:
+        specifier: ^9.0.22
+        version: 9.0.22
       ora:
         specifier: ^9.4.1
         version: 9.4.1
