@@ -74,6 +74,7 @@
     "graphemesplit": "^2.6.0",
     "linebreak": "^1.1.0",
     "log-symbols": "^7.0.1",
+    "node-html-parser": "^9.0.22",
     "ora": "^9.4.1",
     "pngjs": "^7.0.0",
     "puppeteer": "^25.19.0",
