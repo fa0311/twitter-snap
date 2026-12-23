@@ -679,6 +679,7 @@ export class RenderTweetImage {
   }
 
   // Lays text out as a browser does: a flex-wrap of UAX #14 units, a newline unit forcing the break
+  // An unseen Latin letter in every unit is the strut of CSS: all fonts share its baseline, the line keeps its height
   paragraph: RenderWidgetType<{
     chars: {char: string; properties: CSSProperties}[]
     color?: string
@@ -715,10 +716,11 @@ export class RenderTweetImage {
               key={i}
               style={{
                 display: 'flex',
-                ...(n ? {width: '100%'} : {}),
-                ...(blankLines.has(i) ? {height: this.utils.element.applyScale(lineHeight)} : {}),
+                ...(n ? {width: '100%'} : {alignItems: 'baseline'}),
+                ...(!n || blankLines.has(i) ? {height: this.utils.element.applyScale(lineHeight)} : {}),
               }}
             >
+              {!n && <span style={{width: 0, opacity: 0}}>x</span>}
               {y.map(({char, properties}, i) => (
                 <span
                   key={i}
