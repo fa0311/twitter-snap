@@ -209,8 +209,8 @@ importers:
         specifier: ^7.0.1
         version: 7.0.1
       node-html-parser:
-        specifier: ^9.0.22
-        version: 9.0.22
+        specifier: ^9.0.23
+        version: 9.0.23
       ora:
         specifier: ^10.0.0
         version: 10.0.0
@@ -1924,8 +1924,8 @@ packages:
   no-case@3.0.4:
     resolution: {integrity: sha512-fgAN3jGAh+RoxUGZHTSOLJIqUc2wmoBwGR4tbpNAKmmovFoWq0OdRkb0VkldReO2a2iBT/OEulG9XSUc10r3zg==}
 
-  node-html-parser@9.0.22:
-    resolution: {integrity: sha512-R7HD3fEyVwkK7bTGYVEZSJF6XhTOvshPDSenuDVv7wDqXlnGxddVsyT3KkWFneKuTX0n2jnru3Hq01xEDbEPXA==}
+  node-html-parser@9.0.23:
+    resolution: {integrity: sha512-5t+g1EGzbto02ToRw0L7F1dqHunnGrhO5hoYFf8lJpPbvUApD2YhWCsX2VzEWz5GikEgFBQ0PvpLBcTnfC8F/g==}
 
   normalize-package-data@6.0.2:
     resolution: {integrity: sha512-V6gygoYb/5EmNI+MEGrWkC+e6+Rr7mTmfHrxDbLzxQogBkgzo76rkok0Am6thgSF7Mv2nLOajAJj5vDJZEFn7g==}
@@ -3989,7 +3989,7 @@ snapshots:
       lower-case: 2.0.2
       tslib: 2.9.1
 
-  node-html-parser@9.0.22:
+  node-html-parser@9.0.23:
     dependencies:
       css-select: 7.0.0
       entities: 8.1.0
@@ -4476,7 +4476,7 @@ snapshots:
 
   x-client-transaction-id-generater@0.0.8:
     dependencies:
-      node-html-parser: 9.0.22
+      node-html-parser: 9.0.23
 
   y18n@5.0.8: {}
 
