@@ -84,7 +84,7 @@
     "twitter-openapi-typescript-generated": "^0.1.13"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11",
+    "@biomejs/biome": "^2.6.12",
     "@hono/react-renderer": "^1.0.1",
     "@hono/vite-build": "^1.13.0",
     "@hono/vite-dev-server": "^0.26.1",
@@ -94,7 +94,7 @@
     "@types/node": "^26.6.12",
     "@types/pngjs": "^6.0.5",
     "@types/react": "^19.3.4",
-    "hono": "^4.13.27",
+    "hono": "^4.13.28",
     "oclif": "^6.0.22",
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.6",
