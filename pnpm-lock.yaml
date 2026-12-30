@@ -243,8 +243,8 @@ importers:
         specifier: ^1.13.0
         version: 1.13.0(hono@4.13.28)
       '@hono/vite-dev-server':
-        specifier: ^0.26.1
-        version: 0.26.1(hono@4.13.28)
+        specifier: ^0.27.0
+        version: 0.27.0(hono@4.13.28)
       '@oclif/test':
         specifier: ^5.0.3
         version: 5.0.3(@oclif/core@5.1.18)(supports-color@8.1.1)
@@ -599,11 +599,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@hono/node-server@1.19.20':
-    resolution: {integrity: sha512-b9Pd/OQ0/jmr0G1ai8plJ2DIYopm+7sKq6c5SVw7prr70dTObLso9lPIstkZuz3FXT4U4bD82bYY6/pwfIUsng==}
-    engines: {node: '>=18.14.1'}
+  '@hono/node-server@2.2.0':
+    resolution: {integrity: sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
-      hono: ^4
+      hono: ^4 || ^5.0.0-0
 
   '@hono/react-renderer@1.0.1':
     resolution: {integrity: sha512-vjQ/70hVrbgsi2O44N7w5sO0v51lRcuXau/4caVzw0A1hje+U2zAnuhiBC3JhX56gGfhGT4kO5B0di4SROx0Lg==}
@@ -619,11 +619,11 @@ packages:
     peerDependencies:
       hono: '*'
 
-  '@hono/vite-dev-server@0.26.1':
-    resolution: {integrity: sha512-OlcWoXjNogKiJhVwV/ftMK87UcsJmIBfmImSdI4e8to/ZdwNHrW9ddKw2OGHjXI5/uS2RaZr+2y+l8T9VFbCmw==}
-    engines: {node: '>=18.14.1'}
+  '@hono/vite-dev-server@0.27.0':
+    resolution: {integrity: sha512-IimvTvRqAuHox70NXFEOPvQb3pLESkryJnCmS0I5s9gQt4eFtGxoQSv3xS1z/pJRnERXye26s3tewLO3U7vbUw==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
-      hono: '*'
+      hono: '>=4.7.0'
       miniflare: '*'
       wrangler: '*'
     peerDependenciesMeta:
@@ -2818,7 +2818,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@hono/node-server@1.19.20(hono@4.13.28)':
+  '@hono/node-server@2.2.0(hono@4.13.28)':
     dependencies:
       hono: 4.13.28
 
@@ -2832,9 +2832,9 @@ snapshots:
     dependencies:
       hono: 4.13.28
 
-  '@hono/vite-dev-server@0.26.1(hono@4.13.28)':
+  '@hono/vite-dev-server@0.27.0(hono@4.13.28)':
     dependencies:
-      '@hono/node-server': 1.19.20(hono@4.13.28)
+      '@hono/node-server': 2.2.0(hono@4.13.28)
       hono: 4.13.28
       minimatch: 9.0.9
 
